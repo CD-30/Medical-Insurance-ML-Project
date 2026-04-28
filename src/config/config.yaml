@@ -1,0 +1,44 @@
+data:
+  raw_path: 'data/raw_data/insurance_dataset.csv'
+  processed_path: 'data/processed_data/processed_insurance_dataset.csv'
+  target_column: 'charges'
+
+logging:
+  log_file: 'logs/project.log'
+  prediction_csv_path: 'logs/predictions.csv'
+  report_path: 'logs/data_drift_report.html'
+
+
+artifacts:
+  preprocessor_path: 'artifacts/preprocessor.pkl'
+
+mlflow:
+  model_name: "MODEL V1"
+
+features:
+  numerical:
+    - age
+    - bmi
+    - children
+
+  categorical:
+    miss_categorical_1:
+      - medical_history
+    miss_categorical_2:
+      - family_medical_history
+    ohe:
+      - gender
+      - smoker
+      - region
+      - occupation
+    ord_1:
+      - exercise_frequency
+    ord_2:
+      - 'coverage_level'
+  
+
+preprocessing:
+  miss_categorical_strategy_1: 'constant'
+  miss_categorical_strategy_2: 'constant'
+  miss_cat_1_fill: 'no disease'
+  miss_cat_2_fill: 'no disease'
